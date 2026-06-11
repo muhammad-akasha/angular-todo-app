@@ -1,0 +1,76 @@
+<div class="todo-page">
+  <div class="todo-box">
+    <header class="todo-box-header">
+      <h1>Todo List</h1>
+      <p>Manage your todos in one place with add, edit, and delete actions.</p>
+    </header>
+
+    <section class="todo-form-card">
+      <form class="todo-form" (ngSubmit)="saveTodo()">
+        <input
+          type="text"
+          [(ngModel)]="title"
+          name="title"
+          placeholder="What do you need to do?"
+          class="todo-input"
+        />
+        <button type="submit" class="todo-add-btn">
+          {{ editingTodo ? 'Update' : 'Add' }}
+        </button>
+      </form>
+
+      <div *ngIf="editingTodo" class="editing-note">
+        Editing: <strong>{{ editingTodo.title }}</strong>
+        <button type="button" class="cancel-inline" (click)="resetForm()">Cancel</button>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+        <button type="button" class="close-error" (click)="errorMessage = ''">×</button>
+      </div>
+    </section>
+
+    <section class="todo-list-wrapper">
+      <div *ngIf="todos.length === 0" class="empty-state">
+        <p>No todos yet. Add your first todo above.</p>
+      </div>
+
+      <div *ngIf="todos.length > 0" class="todos">
+        <div *ngFor="let todo of todos" class="todo-item" [class.completed]="todo.completed">
+          <div class="todo-content">
+            <input
+              type="checkbox"
+              [checked]="todo.completed"
+              (change)="toggleComplete(todo.id)"
+              class="checkbox"
+            />
+            <div class="todo-text">
+              <h3>{{ todo.title }}</h3>
+              <small>{{ todo.createdAt | date: 'short' }}</small>
+            </div>
+          </div>
+
+          <div class="todo-actions">
+            <button type="button" (click)="editTodo(todo)" class="edit-btn">Edit</button>
+            <button type="button" (click)="confirmDelete(todo)" class="delete-btn">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div *ngIf="deleteTodo" class="modal-backdrop" (click)="cancelDelete()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="warning-icon">⚠️</div>
+        <h2>Delete Todo</h2>
+        <p>Are you sure you want to delete this todo?</p>
+        <div class="todo-info">
+          <h3>{{ deleteTodo.title }}</h3>
+        </div>
+        <div class="action-buttons">
+          <button type="button" (click)="deleteConfirmed()" class="delete-btn">Delete</button>
+          <button type="button" (click)="cancelDelete()" class="cancel-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="delete-todo-container">
+  <div class="confirmation-card">
+    <div class="warning-icon">⚠️</div>
+    <h1>Delete Todo</h1>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="todo" class="todo-details">
+      <p>Are you sure you want to delete this todo?</p>
+      <div class="todo-info">
+        <h3>{{ todo.title }}</h3>
+        <p>{{ todo.description }}</p>
+      </div>
+      <p class="warning-text">This action cannot be undone.</p>
+    </div>
+
+    <div class="action-buttons">
+      <button (click)="confirmDelete()" class="delete-btn">Yes, Delete</button>
+      <button (click)="cancel()" class="cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
